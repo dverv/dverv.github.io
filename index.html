@@ -66,7 +66,7 @@
   </div>
 
   <div class="row">
-    <a class="btn" href="mailto:d.verveyko@gmail.com">Email me</a>
+    <a class="btn" id="mail" href="#" data-u="okyevrev.d" data-d="moc.liamg">Email me</a>
   </div>
 </main>
 
@@ -97,6 +97,11 @@
   }
   next();
 
+  // address is assembled only on click, so scrapers never see it in the HTML
+  document.getElementById('mail').addEventListener('click', e => {
+    const a = e.currentTarget, r = x => x.split('').reverse().join('');
+    a.href = 'mail' + 'to:' + r(a.dataset.u) + '@' + r(a.dataset.d);
+  });
 </script>
 </body>
 </html>
