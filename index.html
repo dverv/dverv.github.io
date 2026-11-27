@@ -50,10 +50,20 @@
   .term p { margin: 0; white-space: pre; }
   .k { color: var(--term-dim); }
   .p { color: var(--term-dim); }
+  .gap { margin-top: 14px !important; }
+  .h { color: var(--term-fg); font-weight: 600; }
+  .d { color: var(--term-dim); }
   .term p { animation: line .35s ease-out both; }
-  .term p:nth-of-type(2) { animation-delay: .15s; } .term p:nth-of-type(3) { animation-delay: .3s; }
-  .term p:nth-of-type(4) { animation-delay: .45s; } .term p:nth-of-type(5) { animation-delay: .6s; }
-  .term p:nth-of-type(6) { animation-delay: .75s; }
+  .term p:nth-of-type(2) { animation-delay: 0.1s; }
+  .term p:nth-of-type(3) { animation-delay: 0.2s; }
+  .term p:nth-of-type(4) { animation-delay: 0.3s; }
+  .term p:nth-of-type(5) { animation-delay: 0.4s; }
+  .term p:nth-of-type(6) { animation-delay: 0.5s; }
+  .term p:nth-of-type(7) { animation-delay: 0.6s; }
+  .term p:nth-of-type(8) { animation-delay: 0.7s; }
+  .term p:nth-of-type(9) { animation-delay: 0.8s; }
+  .term p:nth-of-type(10) { animation-delay: 0.9s; }
+  .term p:nth-of-type(11) { animation-delay: 1.0s; }
   .cursor { display: inline-block; width: 8px; height: 15px; background: var(--term-fg); vertical-align: -2px; animation: blink 1s steps(1) infinite; }
   .btn { align-self: flex-start; display: inline-block; font: 600 17px var(--text); padding: 16px 28px; border-radius: 12px;
     background: var(--accent); color: #fff; text-decoration: none; transition: transform .15s, box-shadow .15s; }
@@ -74,8 +84,14 @@
     <p><span class="p">$</span> whoami</p>
     <p><span class="k">sales management ..</span> 15 years</p>
     <p><span class="k">e-commerce ........</span> 6 years leading</p>
-    <p><span class="k">works with ........</span> marketplaces, CRM, NPS</p>
-    <p><span class="k">based in ..........</span> Yerevan → Barcelona <span class="cursor"></span></p>
+    <p><span class="k">based in ..........</span> Yerevan → Barcelona</p>
+    <p class="gap"><span class="p">$</span> dverv --help</p>
+    <p class="h">internet marketing</p>
+    <p class="d">  marketplaces, online store, ads</p>
+    <p class="h">sales management</p>
+    <p class="d">  sales teams, call centre, support</p>
+    <p class="h">project management</p>
+    <p class="d">  cross-functional and remote teams <span class="cursor"></span></p>
   </div>
 
   <a class="btn" id="mail" href="#" data-u="okyevrev.d" data-d="moc.liamg">Email me</a>
