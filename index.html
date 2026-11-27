@@ -4,99 +4,83 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dmitrii Verveiko</title>
-<meta name="description" content="Dmitrii Verveiko's site is under construction. The last 1% takes the longest.">
+<meta name="description" content="Dmitrii Verveiko, Head of E-commerce. 15 years in sales management, 6 of them leading e-commerce.">
+<meta property="og:title" content="Dmitrii Verveiko">
+<meta property="og:description" content="Head of E-commerce. 15 years in sales management, 6 of them leading e-commerce.">
+<meta property="og:url" content="https://dverv.github.io/">
+<meta property="og:type" content="profile">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚧</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;600&family=Archivo:wdth,wght@125,800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%232f54eb'/><text x='32' y='43' font-family='Arial,sans-serif' font-weight='800' font-size='28' text-anchor='middle' fill='white'>DV</text></svg>">
 <style>
+  /* Layout: one left-aligned column; name as the sign, a whoami card, one action. */
   :root {
-    --bg: #f4f1ea; --fg: #1c1b19; --muted: #6f6a60; --line: #d9d3c6;
-    --term: #1c1b19; --term-fg: #e9e4d8; --ok: #7fb069; --warn: #e6b450; --accent: #d9622b;
-    --grid: rgba(28,27,25,.06);
+    --bg: #f1f1ee; --fg: #141a2a; --muted: #5b6478; --line: #d3d8e2;
+    --term: #141a2a; --term-fg: #dfe4ee; --term-dim: #7d879c; --accent: #2f54eb;
+    --paper-grain: .55; --paper-blend: multiply;
+    --display: Archivo, Inter, system-ui, sans-serif;
+    --text: Inter, system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
   }
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #141412; --fg: #ece8df; --muted: #9a958a; --line: #2c2b28;
-      --term: #0b0b0a; --term-fg: #e9e4d8; --grid: rgba(236,232,223,.05); }
+    :root { --bg: #0f1320; --fg: #e8ebf2; --muted: #8b93a7; --line: #262c3d;
+      --term: #080b14; --accent: #5b7cff; --paper-grain: .35; --paper-blend: soft-light; color-scheme: dark; }
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
   body {
-    min-height: 100vh; background: var(--bg); color: var(--fg);
-    font-family: Inter, system-ui, sans-serif;
-    background-image: linear-gradient(var(--grid) 1px, transparent 1px),
-                      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-    background-size: 32px 32px;
-    display: flex; align-items: center; justify-content: center; padding: 48px 16px;
+    min-height: 100vh; background: var(--bg); color: var(--fg); font-family: var(--text);
+    display: flex; align-items: center; justify-content: center;
+    padding-block: 48px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
   }
-  main { width: 100%; max-width: 680px; }
-  .tag { font: 600 12px/1 "JetBrains Mono", monospace; letter-spacing: .12em; text-transform: uppercase;
-    color: var(--accent); display: inline-flex; gap: 8px; align-items: center; }
-  .tag::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent);
-    animation: blink 1.4s infinite; }
-  h1 { font-weight: 800; font-size: clamp(52px, 13vw, 104px); line-height: .92; letter-spacing: -.045em; margin: 18px 0 20px; }
-  h2 { font-weight: 600; font-size: clamp(20px, 3.4vw, 28px); line-height: 1.2; letter-spacing: -.02em; margin: 0 0 10px; }
-  h2 s { color: var(--muted); text-decoration-thickness: 4px; text-decoration-color: var(--accent); }
-  .lead { color: var(--muted); font-size: 18px; line-height: 1.5; margin: 0 0 32px; }
+  /* paper: fine grain plus faint horizontal fibres, fixed so it doesn't scroll */
+  body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .45 0 0 0 0 .45 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .05' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .4 0 0 0 0 .4 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+    opacity: var(--paper-grain); mix-blend-mode: var(--paper-blend); }
+  main { position: relative; z-index: 1; width: 100%; max-width: 680px; display: flex; flex-direction: column; gap: 28px; }
+  .x-eyebrow { font: 600 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin: 0 0 -10px; }
+  h1 { font-family: var(--display); font-stretch: 125%; font-weight: 800; font-size: clamp(48px, 12vw, 100px);
+    line-height: .92; letter-spacing: -.03em; margin: 0; text-wrap: balance; }
   .term { background: var(--term); color: var(--term-fg); border-radius: 12px; padding: 18px 20px 20px;
-    font: 14px/1.7 "JetBrains Mono", monospace; box-shadow: 0 20px 50px -20px rgba(0,0,0,.45); min-height: 290px; }
-  .dots { display: flex; gap: 6px; margin-bottom: 14px; }
-  .dots i { width: 11px; height: 11px; border-radius: 50%; background: #3a3936; }
-  .term p { margin: 0; white-space: pre-wrap; word-break: break-word; }
-  .ok { color: var(--ok); } .warn { color: var(--warn); } .dim { color: #8a857b; } .acc { color: var(--accent); }
-  .cursor { display: inline-block; width: 8px; height: 16px; background: var(--term-fg); vertical-align: -3px; animation: blink 1s steps(1) infinite; }
-  .row { margin-top: 28px; }
-  .btn { display: inline-block; font: 600 17px Inter, sans-serif; padding: 16px 28px; border-radius: 12px;
+    font: 14px/1.75 var(--mono); box-shadow: 0 20px 50px -24px rgba(10,14,30,.5); }
+  .dots { display: flex; gap: 6px; margin-bottom: 12px; }
+  .dots i { width: 11px; height: 11px; border-radius: 50%; background: #2c3346; }
+  .term p { margin: 0; white-space: pre; }
+  .k { color: var(--term-dim); }
+  .p { color: var(--term-dim); }
+  .term p { animation: line .35s ease-out both; }
+  .term p:nth-of-type(2) { animation-delay: .15s; } .term p:nth-of-type(3) { animation-delay: .3s; }
+  .term p:nth-of-type(4) { animation-delay: .45s; } .term p:nth-of-type(5) { animation-delay: .6s; }
+  .term p:nth-of-type(6) { animation-delay: .75s; }
+  .cursor { display: inline-block; width: 8px; height: 15px; background: var(--term-fg); vertical-align: -2px; animation: blink 1s steps(1) infinite; }
+  .btn { align-self: flex-start; display: inline-block; font: 600 17px var(--text); padding: 16px 28px; border-radius: 12px;
     background: var(--accent); color: #fff; text-decoration: none; transition: transform .15s, box-shadow .15s; }
   .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -10px var(--accent); }
+  .btn:focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; }
+  @keyframes line { from { opacity: .15; transform: translateX(-4px); } }
   @keyframes blink { 50% { opacity: 0; } }
-  @media (max-width: 480px) { .term { font-size: 11px; padding: 16px 14px; min-height: 0; } .term p { white-space: pre; } }
+  @media (max-width: 480px) { .term { font-size: 11.5px; padding: 16px 14px; } }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
 <main>
-  <span class="tag">Under construction</span>
   <h1>Dmitrii<br>Verveiko</h1>
-  <h2>There <s>isn't</s> will be a site here.</h2>
-  <p class="lead">E-commerce lead, 15 years in sales, currently arguing with fonts. The site is compiling.</p>
 
-  <div class="term" aria-live="polite">
-    <div class="dots"><i></i><i></i><i></i></div>
-    <div id="log"></div>
+  <div class="term" aria-label="About Dmitrii">
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+    <p><span class="p">$</span> whoami</p>
+    <p><span class="k">sales management ..</span> 15 years</p>
+    <p><span class="k">e-commerce ........</span> 6 years leading</p>
+    <p><span class="k">works with ........</span> marketplaces, CRM, NPS</p>
+    <p><span class="k">based in ..........</span> Yerevan → Barcelona <span class="cursor"></span></p>
   </div>
 
-  <div class="row">
-    <a class="btn" id="mail" href="#" data-u="okyevrev.d" data-d="moc.liamg">Email me</a>
-  </div>
+  <a class="btn" id="mail" href="#" data-u="okyevrev.d" data-d="moc.liamg">Email me</a>
 </main>
-
 <script>
-  const lines = [
-    ['<span class="dim">$</span> dverv build --site', ''],
-    ['<span class="ok">✓</span> 15 years of sales ......... compiled', ''],
-    ['<span class="ok">✓</span> 6 years of e-commerce ..... linked', ''],
-    ['<span class="ok">✓</span> marketplaces, CRM, NPS .... bundled', ''],
-    ['<span class="ok">✓</span> Yerevan → Barcelona ....... in transit', ''],
-    ['<span class="warn">!</span> choosing a font ........... attempt 37', ''],
-    ['<span class="warn">!</span> perfectionism detected .... suppressed (mostly)', ''],
-    ['<span class="acc">→</span> shipping rough version first', ''],
-  ];
-  const log = document.getElementById('log');
-  let i = 0;
-  const cursor = '<span class="cursor"></span>';
-  function next() {
-    if (i < lines.length) {
-      const p = document.createElement('p');
-      p.innerHTML = lines[i][0];
-      log.querySelector('.cursor')?.remove();
-      log.appendChild(p);
-      p.insertAdjacentHTML('beforeend', ' ' + cursor);
-      i++;
-      setTimeout(next, 450 + Math.random() * 500);
-    }
-  }
-  next();
-
   // address is assembled only on click, so scrapers never see it in the HTML
   document.getElementById('mail').addEventListener('click', e => {
     const a = e.currentTarget, r = x => x.split('').reverse().join('');
