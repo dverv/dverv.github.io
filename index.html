@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dmitrii Verveiko</title>
+<meta name="description" content="Dmitrii Verveiko's site is under construction. The last 1% takes the longest.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚧</text></svg>">
+<style>
+  :root {
+    --bg: #f4f1ea; --fg: #1c1b19; --muted: #6f6a60; --line: #d9d3c6;
+    --term: #1c1b19; --term-fg: #e9e4d8; --ok: #7fb069; --warn: #e6b450; --accent: #d9622b;
+    --grid: rgba(28,27,25,.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #141412; --fg: #ece8df; --muted: #9a958a; --line: #2c2b28;
+      --term: #0b0b0a; --term-fg: #e9e4d8; --grid: rgba(236,232,223,.05); }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100vh; background: var(--bg); color: var(--fg);
+    font-family: Inter, system-ui, sans-serif;
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px),
+                      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 32px 32px;
+    display: flex; align-items: center; justify-content: center; padding: 48px 16px;
+  }
+  main { width: 100%; max-width: 680px; }
+  .tag { font: 600 12px/1 "JetBrains Mono", monospace; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--accent); display: inline-flex; gap: 8px; align-items: center; }
+  .tag::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent);
+    animation: blink 1.4s infinite; }
+  h1 { font-weight: 800; font-size: clamp(52px, 13vw, 104px); line-height: .92; letter-spacing: -.045em; margin: 18px 0 20px; }
+  h2 { font-weight: 600; font-size: clamp(20px, 3.4vw, 28px); line-height: 1.2; letter-spacing: -.02em; margin: 0 0 10px; }
+  h2 s { color: var(--muted); text-decoration-thickness: 4px; text-decoration-color: var(--accent); }
+  .lead { color: var(--muted); font-size: 18px; line-height: 1.5; margin: 0 0 32px; }
+  .term { background: var(--term); color: var(--term-fg); border-radius: 12px; padding: 18px 20px 20px;
+    font: 14px/1.7 "JetBrains Mono", monospace; box-shadow: 0 20px 50px -20px rgba(0,0,0,.45); min-height: 290px; }
+  .dots { display: flex; gap: 6px; margin-bottom: 14px; }
+  .dots i { width: 11px; height: 11px; border-radius: 50%; background: #3a3936; }
+  .term p { margin: 0; white-space: pre-wrap; word-break: break-word; }
+  .ok { color: var(--ok); } .warn { color: var(--warn); } .dim { color: #8a857b; } .acc { color: var(--accent); }
+  .cursor { display: inline-block; width: 8px; height: 16px; background: var(--term-fg); vertical-align: -3px; animation: blink 1s steps(1) infinite; }
+  .row { margin-top: 28px; }
+  .btn { display: inline-block; font: 600 17px Inter, sans-serif; padding: 16px 28px; border-radius: 12px;
+    background: var(--accent); color: #fff; text-decoration: none; transition: transform .15s, box-shadow .15s; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -10px var(--accent); }
+  @keyframes blink { 50% { opacity: 0; } }
+  @media (max-width: 480px) { .term { font-size: 11px; padding: 16px 14px; min-height: 0; } .term p { white-space: pre; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <span class="tag">Under construction</span>
+  <h1>Dmitrii<br>Verveiko</h1>
+  <h2>There <s>isn't</s> will be a site here.</h2>
+  <p class="lead">E-commerce lead, 15 years in sales, currently arguing with fonts. The site is compiling.</p>
+
+  <div class="term" aria-live="polite">
+    <div class="dots"><i></i><i></i><i></i></div>
+    <div id="log"></div>
+  </div>
+
+  <div class="row">
+    <a class="btn" href="mailto:d.verveyko@gmail.com">Email me</a>
+  </div>
+</main>
+
+<script>
+  const lines = [
+    ['<span class="dim">$</span> dverv build --site', ''],
+    ['<span class="ok">✓</span> 15 years of sales ......... compiled', ''],
+    ['<span class="ok">✓</span> 6 years of e-commerce ..... linked', ''],
+    ['<span class="ok">✓</span> marketplaces, CRM, NPS .... bundled', ''],
+    ['<span class="ok">✓</span> Yerevan → Barcelona ....... in transit', ''],
+    ['<span class="warn">!</span> choosing a font ........... attempt 37', ''],
+    ['<span class="warn">!</span> perfectionism detected .... suppressed (mostly)', ''],
+    ['<span class="acc">→</span> shipping rough version first', ''],
+  ];
+  const log = document.getElementById('log');
+  let i = 0;
+  const cursor = '<span class="cursor"></span>';
+  function next() {
+    if (i < lines.length) {
+      const p = document.createElement('p');
+      p.innerHTML = lines[i][0];
+      log.querySelector('.cursor')?.remove();
+      log.appendChild(p);
+      p.insertAdjacentHTML('beforeend', ' ' + cursor);
+      i++;
+      setTimeout(next, 450 + Math.random() * 500);
+    }
+  }
+  next();
+
+</script>
+</body>
+</html>
